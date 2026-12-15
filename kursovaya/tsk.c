@@ -68,10 +68,7 @@ int print_graph(Func f, double a, double b, double step) {
 }
 
 // а) расчёт для набора значений x, введённых пользователем
-int calc_set(Func f) {
-    int n;
-    printf("Сколько значений x ввести? ");
-    scanf("%d", &n);
+int calc_set(Func f, int n) {
     printf("\nТаблица значений\n");
     printf("-----------------------\n");
     printf("|    x     |    y     |\n");
@@ -88,15 +85,7 @@ int calc_set(Func f) {
 }
 
 // б) расчёт от xmin с шагом dx, n значений (n=10)
-int calc_step(Func f) {
-    double xmin, dx;
-    int n;
-    printf("Введите xmin: ");
-    scanf("%lf", &xmin);
-    printf("Введите шаг dx: ");
-    scanf("%lf", &dx);
-    printf("Сколько значений (n)? ");
-    scanf("%d", &n);
+int calc_step(Func f, double xmin, double dx, int n) {
     printf("\nТаблица значений\n");
     printf("-----------------------\n");
     printf("|    x     |    y     |\n");
@@ -112,15 +101,7 @@ int calc_step(Func f) {
 }
 
 // в) расчёт для N случайных значений в интервале
-int calc_random(Func f) {
-    double xmin, xmax;
-    int n;
-    printf("Введите xmin: ");
-    scanf("%lf", &xmin);
-    printf("Введите xmax: ");
-    scanf("%lf", &xmax);
-    printf("Сколько случайных значений (N)? ");
-    scanf("%d", &n);
+int calc_random(Func f, double xmin, double xmax, int n) {
     srand(time(NULL));
     printf("\nТаблица случайных значений\n");
     printf("-----------------------\n");
@@ -137,8 +118,8 @@ int calc_random(Func f) {
 
 int main() {
     setlocale(LC_ALL, "ru");
-    int action, fn;
-    double x, x_start, x_end, step;
+    int action, fn, n;
+    double x, x_start, x_end, step, xmin, dx, xmax;
 
     do {
         printf("\nМеню:\n");
@@ -187,15 +168,29 @@ int main() {
             break;
 
         case 4:
-            calc_set(f);
+            printf("Сколько значений x ввести? ");
+            scanf("%d", &n);
+            calc_set(f, n);
             break;
 
         case 5:
-            calc_step(f);
+            printf("Введите xmin: ");
+            scanf("%lf", &xmin);
+            printf("Введите шаг dx: ");
+            scanf("%lf", &dx);
+            printf("Сколько значений (n)? ");
+            scanf("%d", &n);
+            calc_step(f, xmin, dx, n);
             break;
 
         case 6:
-            calc_random(f);
+            printf("Введите xmin: ");
+            scanf("%lf", &xmin);
+            printf("Введите xmax: ");
+            scanf("%lf", &xmax);
+            printf("Сколько случайных значений (N)? ");
+            scanf("%d", &n);
+            calc_random(f, xmin, xmax, n);
             break;
 
         default:
